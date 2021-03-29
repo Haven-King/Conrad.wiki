@@ -1,3 +1,18 @@
+First, add Conrad to your mods build.gradle:
+```groovy
+repositories {
+  maven {
+    url "https://hephaestus.dev/release"
+  }
+}
+
+dependencies {
+  modImplementation "dev.inkwell:conrad:${project.conrad_version}"
+}
+```
+
+When you first launch your development environment with Conrad installed, you will get a popup warning you not to bundle Conrad with `include`. Instead, point users to either the [Modrinth](https://modrinth.com/mod/conrad) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/conrad) page to download the mod themselves. I can't actually *stop* you from JIJ'ing Conrad, but I highly suggest you don't. It's rather large.
+
 Your configs will be saved in the folder `.minecraft/config/${modid}`. To get started, make a new class that extends `dev.inkwell.conrad.api.Config`.
 ```java
 public class MyFirstConfig extends Config<OwenElement> {
