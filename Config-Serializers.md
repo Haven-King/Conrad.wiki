@@ -12,10 +12,39 @@ Conrad ships 3½ serializers:
 ## Methods to Implement
 Methods below will refer to the type parameter `R`. This is the intermediate representation type of the serializer.
 
-### `serialize`
+## `getExtension`
+Returns the file extension of this serialize, e.g. "json", "yaml", "owen", etc.
+
+## `serialize`
 | Type | Name and Description |
 |-|-|
 |`ConfigDefinition<R>` | **configDefinition**<br>Description of the config file being written
-|`OutputStream`| **outputStream**<br>The stream to write the config file to
-|`ValueContainer`| **valueContainer**<br>See [Important Classes](https://github.com/Haven-King/Conrad/wiki/Important-Classes)
-|`Predicate<ValueKey<?>>`| **valuePredicate**<br>Determines which config values should be written to the config file. Should be checked for each `ValueKey` in the `ConfigDefinition`.
+|`OutputStream`| **outputStream**<br>The stream to write the config values to
+|`ValueContainer`| **valueContainer**<br>The container to read config values from<br>See [Important Classes](https://github.com/Haven-King/Conrad/wiki/Important-Classes)
+|`Predicate<ValueKey<?>>`| **valuePredicate**<br>Determines which config values should be written to the config file<br>Should be checked for each `ValueKey` in the `ConfigDefinition`
+| `boolean` | 
+Saves config values from a value container directly into an output stream.
+
+### `deserialize`
+| Type | Name and Description |
+|-|-|
+|`ConfigDefinition<R>` | **configDefinition**<br>Description of the config file being written
+|`InputStream` | **inputStream**<br>The stream to read the config values from
+|`ValueContainer`| **valueContainer**<br>The container to store config values in<br>See [Important Classes](https://github.com/Haven-King/Conrad/wiki/Important-Classes)
+
+Loads config values into a value container directly from an input stream.
+
+### `getVersion`
+| Type | Name and Description |
+|-|-|
+|`InputStream` | **inputStream**<br>The stream to read a config definition from
+
+Attempts to parse a config file from an input stream and returns the version, if present.
+
+### `getRepresentation`
+| Type | Name and Description |
+|-|-|
+|`InputStream` | **inputStream**<br>The stream to read a config definition from
+
+Parses a config file from an input stream and returns the intermediate representation of that config file.
+Used primarily for upgrading config files.
