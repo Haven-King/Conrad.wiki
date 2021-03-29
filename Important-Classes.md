@@ -1,1 +1,19 @@
-TODO
+| Class Name  | Type | Function |
+|-|-| - |
+| `ConfigEnvironment` | Entrypoint | Used by games (or mods) to add `SaveType`s to `ValueContainer#ROOT`.<br>Is used by Fabric API to add the `USER` and `LEVEL` save types.
+| `ConfigInitializer` | Entrypoint | Base interface for registering a config file. |
+| `Config` | Entrypoint | Implementation of `ConfigInitializer` that makes registering a config file very easy. |
+| `ConfigProvider` | Entrypoint | Can be used as a single entrypoint to register multiple `ConfigInitializer`s. |
+| `ConfigPostInitializer` | Entrypoint | Run after all of the config files and values have been registered, but before finalization.<br>This is the initializer games (or mods) can use to add `ValueContainerProvider`s.<br>Can be used to add data to config files and values.<br>Is used by Fabric API to add comments to config files derived from language files.
+| `ConfigDefinition` | Config | A finalized object containing information about a config file.<br>Built from either a `ConfigInitializer` or a `Config` object. |
+| `ConfigSerializer` | Config | Handles (de)serialization of config files for a specific file extension. Because each config file declares its own serializer, different mods could use entirely different serializers for the same file type.<br>Fabric Loader includes a `.properties` serializer and a [TO BE DETERMINED] serializer by default (both of which support comments), with Fabric API also including a `.json` serializer using GSON (no comment support).
+| `ValueKey` | Config | A finalized object containing information about a config value.<br>This is the class users will be interacting with most at runtime.<br> `ValueKey;getValue()` can be used to get a config value for the level or root, while `ValueKey;getValue(Ljava/util/UUID;)` can be used to get a users config value (if the game implements that behavior, which Fabric API does).
+| `ValueContainer` | Config | Essentially a map of `ValueKey`s to their respective values.<br>There is one `ValueContainer` by default, `ValueContainer#ROOT`, which corresponds to `SaveType#ROOT`.
+| `ValueContainerProvider` | Config | Defines behavior for getting a `ValueContainer` from any corresponding `SaveType`s.<br>Fabric API defines two `ValueContainerProvider`s. One is implemented on `ServerInfo`, which is used to handle any config values synced/recieved from the server or other users. The other is implemented on `MinecraftServer` and handles config files that are saved the the level directory.
+| `Constraint` | Data | Represents a constraint on a particularly config value.<br>Constraints are written as comments to config files.
+| `DataType` | Data | Represents a type of data that can be attached to `ConfigDefinition`s and `ValueKey`s.<br>This data is available throughout runtime, including (de)serialization.<br>One `DataType` exists by default, `DataType#COMMENT`.
+| `Flag` | Data | Represents a property of a specific config value.<br>A present flag is treated as `true`, while an absent flag is treated as `false`.
+| `SaveType` | Data | Defines where/how a given `ConfigDefinition` should be saved.<br>There is one `SaveType` included in loader, `SaveType#ROOT`, which is saved in the games root config folder.<br>Fabric API declares two addition save types, `FabricSaveTypes#USER` and `FabricSaveTypes#LEVEL`.
+| `StronglyTypedImmutableCollection` | Util | This class represents a data structure similar to a collection, with two caveats. Firstly, it is strongly typed, meaning we can always get the type of the values in this collection, even when it's empty. Secondly, it is immutable, and any operations that would normally add to a collection returns a new instance instead.
+| `Array` | Util | An implementation of `StronglyTypedImmutableCollection`, akin to a `List`.
+| `Table` | Util | An implementation of `StronglyTypedImmutableCollection`, akin to a `Map`.
