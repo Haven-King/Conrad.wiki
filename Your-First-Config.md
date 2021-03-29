@@ -20,6 +20,20 @@ public class MyFirstConfig extends Config<OwenElement> {
 }
 ```
 
+You will also need to add this to the `config` entrypoint in your fabric.mod.json:
+```json
+{
+  // ...
+  "entrypoints": {
+    "config": [
+      "dev.example.mod.MyFirstConfig"
+    ]
+  }
+}
+```
+
+Registered configs will automatically have config screens built for them and served via Mod Menu.
+
 # Required Methods
 ## Config Name
 This method is optional. If omitted, the config file will be saved as `.minecraft/config/${modid}/config.owen`. If your mod has more than one config file, each one will need its own name.
@@ -130,3 +144,5 @@ Adding comments with Conrad is very easy. Comments will be automatically generat
 ```
 
 For a key to be recognized as a comment, it must be equal to the key of the value it's attached to with the text `.comment` at the end. Comment keys should be unique, but can contain anything else after `.comment`. They will be shown in the order they appear in your lang file. Newline characters are supported.
+
+Section names and config headers also support comments.
